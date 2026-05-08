@@ -1,0 +1,100 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Level Calculator</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <!-- INTRO PAGE -->
+    <div id="intro-page">
+        <h1>DIGITAL MINIMALISM TOOL WITH BURNOUT DETECTION</h1>
+        <p>Track your focus and detect burnout early.</p>
+        <button onclick="startApp()">Start</button>
+    </div>
+
+    <!-- CALCULATOR PAGE -->
+    <div id="calculator-page" style="display: none;">
+
+<div class="container">
+    <h1>Focus Level Calculator</h1>
+
+    <label>Study Hours:</label>
+    <input type="number" id="studyHours">
+
+    <label>Distracted Hours:</label>
+    <input type="number" id="distractedHours">
+
+    <label>Burnout (1-5):</label>
+    <input type="number" id="burnoutLevel">
+
+    <button onclick="calculateFocus()">Calculate</button>
+
+    <div id="status-box"></div>
+</div>
+    <!-- Result Section -->
+<div id="resultSection" style="
+    display: none;
+">
+  <div class="result-content">
+    <!-- Text & Messages -->
+    <div id="textColumn" >
+        <h2>Focus Score:
+            <span id="focusPercent" style="
+                padding: 10px 20px;
+                border-radius: 8px;
+                color: white;
+                font-size: 1.5em;
+
+            "></span>
+        </h2>
+        <h3 id="focusCategory" style="margin-top: 5px;"></h3>
+        <div class="guidanceBox">
+    <p id="guidanceMessage"></p>
+</div>
+
+<div class="warningBox">
+    <p id="burnoutMessage"></p>
+</div>
+      <div id="weeklySummary" style="margin-top:20px;"></div>
+    </div>
+
+    <!-- Chart / Progress Bar -->
+      <div class ="chartColumn">
+       <h3>FOCUS PROGRESS</h3>
+    <div id="chartContainer">
+        <div id="chart" style="width: 0%; height: 100%; border-radius: 10px;"></div>
+    </div>
+
+    <h3>FOCUS DISTRIBUTION</h3>
+    <div id="pieChartContainer">
+    <canvas id="pieCanvas" width="200" height="200"></canvas>
+    </div>
+      <div id="pieLegend" class="pie-legend">
+  <div class="legend-item">
+    <span class="legend-color" style="background-color: #2ec4b6;"></span>
+    <span class="legend-label">Focused Hours</span>
+  </div>
+  <div class="legend-item">
+    <span class="legend-color" style="background-color: #ccc;"></span>
+    <span class="legend-label">Distracted Hours</span>
+  </div>
+</div>
+      </div>
+
+  </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
